@@ -9,10 +9,10 @@ Ini adalah proyek mini UAS untuk mata kuliah Pemrograman Web Lanjut. Sistem ini 
 ## Anggota Kelompok
 
 1.  **[Deva David Dharmaesa - 2024 ]** - (Project Backend - Kavling Arsip & Admin)
-2.  **[Valentino Dwi - ]** - (Backend - Kavling Kategori)
-3.  **[Dewi Kartika Sari - 2142]** - (Frontend/UI & Presentasi)
-4.  **[Khoidor Rohib - F]** - (Frontend/UI & Presentasi)
-5.  **[Dzulkornain - M]** - (QA Testing & Laporan)
+2.  **[Valentino Dwi Febriana - 2027 ]** - (Backend - Kavling Kategori)
+3.  **[Dewi Kartika Sari - 2142 ]** - (Frontend/UI & Presentasi)
+4.  **[Muhammad Khaidor Rohib - 2144 ]** - (Frontend/UI & Presentasi)
+5.  **[Moh. Zulqornain Rofiqi - 2086 ]** - (QA Testing & Laporan)
 
 ---
 
