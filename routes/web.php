@@ -10,6 +10,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\ArsipController;
 use App\Http\Controllers\PimpinanController;
+use App\Http\Controllers\DashboardController;
 
 
 
@@ -17,22 +18,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function (Request $request) {
-
-    if (Auth::user()->role == 'admin'){
-        return redirect()->route('admin.users.index');
-    }
-
-    if (Auth::user()->role == 'petugas'){
-        return redirect()->route('arsip.index');
-    }
-
-    if (Auth::user()->role == 'pimpinan'){
-        return redirect()->route('laporan.index');
-    }
-
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

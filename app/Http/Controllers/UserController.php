@@ -7,6 +7,7 @@ use App\Models\User;
 use phpDocumentor\Reflection\DocBlock\Tags\Factory\ReturnFactory;
 use Illuminate\Validation\Rules;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
@@ -97,6 +98,9 @@ class UserController extends Controller
     public function destroy(string $id)
     {
         $user = User::findOrFail($id);
+        if($user->id == \Illuminate\Support\Facades\Auth::id()){
+            return redirect()->back()->withErrors(['error' => 'Aksi Ditolak Anda tidak bisa menghapus akun anda sendiri saat sedang login']);
+        }
         $user->delete();
         return redirect()->route('admin.users.index')->with('success', 'user berhasil dihapus');
     }
