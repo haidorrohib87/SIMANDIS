@@ -57,6 +57,7 @@ Route::middleware(['auth', 'role:petugas,admin'])->prefix('arsip')->name('arsip.
     Route::delete('/{arsip}', [ArsipController::class, 'destroy'])->name('destroy');
     //Rute CRUD Kategori
     Route::resource('kategori', KategoriController::class);
+    Route::get('/{arsip}/view-pdf', [ArsipController::class, 'viewPdf'])->name('viewPdf');
 });
 
 //Admin CRUD User
