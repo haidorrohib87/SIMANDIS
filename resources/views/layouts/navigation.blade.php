@@ -20,6 +20,13 @@
                         <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
                             {{ __('Kelola User') }}
                         </x-nav-link>
+                    
+
+                    {{-- TAMBAHKAN INI --}}
+                        <x-nav-link :href="route('arsip.kategori.index')" :active="request()->routeIs('admin.kategori.*')">
+                             {{ __('Kelola Kategori') }}
+                        </x-nav-link>
+                        {{-- ---------------- --}}
                     @endif
 
                     {{-- MENU KHUSUS PETUGAS --}}

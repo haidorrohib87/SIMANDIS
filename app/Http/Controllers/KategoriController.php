@@ -2,63 +2,65 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
+use App\Models\Kategori;
 use Illuminate\Http\Request;
 
 class KategoriController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        // Mengambil data terbaru dengan paginasi
+        $kategoris = Kategori::latest()->paginate(10);
+        return view('kategori.index', compact('kategoris'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('kategori.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'nama_kategori' => 'required|string|max:255|unique:kategoris',
+        ]);
+
+        Kategori::create($request->all());
+
+        // Pastikan route 'kategori.index' ada di web.php
+        return redirect()->route('arsip.kategori.index')
+                         ->with('success', 'Kategori berhasil ditambahkan.');
+    } 
+
+    public function edit(Kategori $kategori)
+    {
+        return view('kategori.edit', compact('kategori'));
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function update(Request $request, Kategori $kategori)
     {
-        //
+        $request->validate([
+            // ignore ID saat ini agar tidak dianggap duplikat dengan dirinya sendiri
+            'nama_kategori' => 'required|string|max:255|unique:kategoris,nama_kategori,' . $kategori->id,
+        ]);
+
+        $kategori->update($request->all());
+
+        return redirect()->route('arsip.kategori.index')
+                         ->with('success', 'Kategori berhasil diperbarui.');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function destroy(Kategori $kategori)
     {
-        //
-    }
+        // Cek relasi sebelum menghapus (Bagus!)
+        if ($kategori->arsips()->count() > 0) {
+             return back()->with('error', 'Gagal hapus! Kategori ini sedang dipakai oleh data ');
+        }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+        $kategori->delete();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('arsip.kategori.index')
+                         ->with('success', 'Kategori berhasil dihapus.');
     }
 }

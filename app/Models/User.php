@@ -7,13 +7,12 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-// Import yang benar untuk token API (Sanctum)
-use Laravel\Sanctum\HasApiTokens; 
+// (Baris impor Sanctum sudah dihapus dari sini)
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-
-    use HasApiTokens, HasFactory, Notifiable;
+    // Gunakan HasFactory dan Notifiable saja. HasApiTokens sudah dihapus.
+    use HasFactory, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -24,7 +23,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'name',
         'email',
         'password',
-        'role', 
+        'role', // <-- Pastikan 'role' tetap ada di sini
     ];
 
     /**
@@ -49,7 +48,8 @@ class User extends Authenticatable implements MustVerifyEmail
             'password' => 'hashed',
         ];
     }
-    
+
+    // --- TAMBAHAN RELASI ARSIP (TETAP ADA) ---
     /**
      * Relasi: One-to-Many
      * Satu User bisa mengupload BANYAK Arsip.
